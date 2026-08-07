@@ -1,0 +1,23 @@
+{
+  "skill_name": "consulting-entry",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "把 /projects/demo-consulting 接入万叔咨询OS，客户是示例公司。不要覆盖现有项目规则。",
+      "expected_output": "建立项目控制卡、事实源、交付映射和日志；项目已有AGENTS.md时保留并提供合并片段。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "继续这个咨询项目。客户访谈已经做完三场，现在应该先干什么？",
+      "expected_output": "读取项目控制卡和真实材料，路由到证据与诊断，先形成可追溯事实和待验证项。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "项目报告本地已经写完了，帮我看看下一步。",
+      "expected_output": "区分本地成品、文件QA、对外提交、签收和验收，不把本地完成冒充已交付。",
+      "files": []
+    }
+  ]
+}

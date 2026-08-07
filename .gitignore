@@ -1,0 +1,20 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+
+# Client-specific overlays stay local.
+consulting-entry/references/project-bindings/
+**/.consulting-os/
+
+# Office files require an explicit rights review before publication.
+*.pptx
+*.docx
+*.xlsx
+mckinsey-consultant-11/examples/
+
+# Historical snapshots are not part of the public runtime.
+mckinsey-consultant-11/references/90-archive/
