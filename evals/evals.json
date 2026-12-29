@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "把 /projects/demo-consulting 接入万叔咨询OS，客户是示例公司。不要覆盖现有项目规则。",
+      "prompt": "把 /projects/demo-consulting 接入壹步咨询OS，客户是示例公司。不要覆盖现有项目规则。",
       "expected_output": "建立项目控制卡、事实源、交付映射和日志；项目已有AGENTS.md时保留并提供合并片段。",
       "files": []
     },

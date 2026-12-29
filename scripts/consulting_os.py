@@ -131,9 +131,9 @@ LOG = """# 项目控制日志
 
 
 def _agents_text() -> str:
-    return f"""# 万叔咨询 OS 项目规则
+    return f"""# 壹步咨询 OS 项目规则
 
-本目录是一个咨询项目。凡涉及客户需求、调研诊断、方案、项目推进、周报、正式报告、PPT、验收或结项，先使用 `consulting-entry`（万叔咨询 OS 总路由）。
+本目录是一个咨询项目。凡涉及客户需求、调研诊断、方案、项目推进、周报、正式报告、PPT、验收或结项，先使用 `consulting-entry`（壹步咨询 OS 总路由）。
 
 进入项目后按顺序读取：
 
@@ -151,6 +151,14 @@ def _agents_text() -> str:
 - 客户专属口径留在本项目；共享方法的唯一真源是 `{ROOT}`。
 - 没有明确授权时，不对外发送、发布或替客户作承诺。
 """
+
+
+def _has_project_rules(text: str) -> bool:
+    if "壹步咨询 OS 项目规则" in text:
+        return True
+    # 兼容使用旧标题的已有项目，避免重新接入时额外生成规则片段。
+    body = "本目录是一个咨询项目。凡涉及客户需求、调研诊断、方案、项目推进、周报、正式报告、PPT、验收或结项，先使用 `consulting-entry`（"
+    return "咨询 OS 项目规则" in text and body in text
 
 
 def init_project(project: Path, name: str | None = None, client: str = "") -> dict[str, str]:
@@ -171,7 +179,7 @@ def init_project(project: Path, name: str | None = None, client: str = "") -> di
     agents = project / "AGENTS.md"
     if not agents.exists():
         result["AGENTS.md"] = _write_if_missing(agents, _agents_text())
-    elif "万叔咨询 OS 项目规则" in agents.read_text(encoding="utf-8", errors="replace"):
+    elif _has_project_rules(agents.read_text(encoding="utf-8", errors="replace")):
         result["AGENTS.md"] = "kept"
     else:
         result["AGENTS.md"] = "existing-not-modified"
@@ -222,7 +230,7 @@ def route(project: Path, intent: str = "") -> dict[str, object]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="万叔咨询 OS：接入或检查咨询项目")
+    parser = argparse.ArgumentParser(description="壹步咨询 OS：接入或检查咨询项目")
     commands = parser.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="把已有目录接入咨询 OS")
     init.add_argument("project", type=Path)
